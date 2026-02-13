@@ -21,6 +21,7 @@ include("core/quantum_circuit.jl")
 include("core/pauli.jl")
 include("core/connectivity.jl")
 include("core/transpile.jl")
+include("core/noise.jl")
 include("anyon/qpu_interface.jl")
 include("anyon/anyon.jl")
 
@@ -202,7 +203,22 @@ export
     toffoli,
 
     # Instructions
-    readout
+    readout,
+
+    # Noise channels
+    AbstractNoiseSymbol,
+    NoiseChannel,
+    Dephasing,
+    AmplitudeDamping,
+    Depolarizing,
+    ToroidalDephasing,
+    dephasing,
+    amplitude_damping,
+    depolarizing,
+    toroidal_dephasing,
+    get_kraus_operators,
+    spectral_gap,
+    simulate_density_matrix
 
 using PrecompileTools
 
